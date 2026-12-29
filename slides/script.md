@@ -1,4 +1,4 @@
-# Kịch bản thuyết trình: phần thí nghiệm (slide v95)
+# Kịch bản thuyết trình: phần thí nghiệm (slide v97)
 
 Mỗi khối là lời dẫn cho một slide, lấy từ speaker notes. Phần **Ghi chú** in nghiêng là để chuẩn bị trả lời câu hỏi, không đọc thành tiếng. Số liệu chi tiết đầy đủ nằm trong speaker notes của file .pptx (mục “— CHI TIẾT —”).
 
@@ -30,9 +30,11 @@ Cả paper và nhóm đều thấy cùng một thứ tự: xem trực tiếp th�
 
 ---
 
-## Slide 50 · THÍ NGHIỆM · SO VỚI PAPER · “Khác paper: bỏ Clip Search chưa thấy giảm điểm”
+## Slide 50 · THÍ NGHIỆM · SO VỚI PAPER · “Khác paper: bỏ Clip Search, điểm chưa giảm rõ”
 
-Phần này nhóm chưa lặp lại được paper. Paper thấy bỏ Clip Search mất nhiều điểm nhất. Nhóm không thấy giảm, nhưng mới thử 60 câu nên chưa kết luận được. Một cách giải thích, chưa kiểm chứng: Global Browse của nhóm cũng lọc caption theo truy vấn, nên khi mất Clip Search, agent dùng nó để tìm thay.
+Đã chạy lại trên 310 câu, thay cho 60 câu lúc đầu. Paper thấy bỏ Clip Search mất nhiều điểm nhất, 12,3 điểm. Nhóm chỉ thấy giảm 1,6 điểm, nằm trong mức dao động. Cái mất rõ là chi phí: token tăng 56%, vì agent gọi Global Browse 5 lần mỗi câu để tìm thay.
+
+Không nói "Clip Search vô dụng", cũng không nói "paper sai": Global Browse của nhóm cũng lọc caption theo truy vấn nên thay được một phần Clip Search (cách giải thích này chưa kiểm chứng), và hai bên khác mô hình, transcript, Frame Inspect.
 
 ---
 
@@ -50,7 +52,7 @@ Mỗi câu hỏi được xếp vào một kiểu theo chuỗi công cụ agent 
 
 ## Slide 53 · THÍ NGHIỆM · SO VỚI PAPER · “Tổng điểm ổn định, từng câu thì không”
 
-Ba lần chạy cùng cấu hình cho 38, 39, 39 câu đúng. Nhưng 17/60 câu lúc đúng lúc sai. Vì vậy trên 60 câu, chênh vài câu giữa hai phiên bản có thể chỉ là dao động, kể cả các phép bỏ công cụ ở slide 50.
+Ba lần chạy cùng cấu hình cho 38, 39, 39 câu đúng. Nhưng 17/60 câu lúc đúng lúc sai. Vì vậy trên 60 câu, chênh vài câu giữa hai phiên bản có thể chỉ là dao động. Vì vậy phép bỏ công cụ ở slide 50 đã được chạy lại trên 310 câu.
 
 ---
 
@@ -100,25 +102,47 @@ DVD hơn E2E ở cả năm nhóm. Nhưng nếu agent có lợi hơn khi video ph
 
 ---
 
-## Slide 61 · THÍ NGHIỆM · DVD YẾU Ở ĐÂU · “Bài thử mới: đếm lỗi trên cả video”
+## Slide 61 · THÍ NGHIỆM · DVD YẾU Ở ĐÂU · “Độ thưa bằng chứng: phần video thật sự cần xem”
+
+C(V) đo video đổi cảnh dày hay thưa, không đo câu hỏi cần xem bao nhiêu phần của video. Vì vậy nhóm đổi sang thước đo f, tính cho từng câu hỏi: đoạn chứa đáp án chiếm bao nhiêu phần của video. f càng nhỏ thì bằng chứng càng thưa.
+
+Ví dụ bên phải: cùng một video lễ trao giải Nobel dài 66 phút 37 giây. Câu 1 có bằng chứng dài 11 phút 41 giây, 64 đoạn lấy đều trúng 11 đoạn. Câu 2 chỉ có 11 giây, không trúng đoạn nào. Cùng video nên C(V) như nhau, nhưng f khác nhau khoảng 64 lần.
+
+---
+
+## Slide 62 · THÍ NGHIỆM · DVD YẾU Ở ĐÂU · “Thực nghiệm: chia câu hỏi theo độ thưa, so DVD với E2E”
+
+Giả thuyết: bằng chứng càng thưa thì DVD hơn E2E càng nhiều, vì E2E lấy mẫu đều nên dễ trượt, còn DVD tự đi tìm. Nhóm xếp 1.547 câu theo f rồi cắt thành năm nhóm bằng nhau, chạy cả hai phương pháp trên cùng câu hỏi.
+
+Biểu đồ thanh bên phải kiểm tra cơ chế: ở nhóm dày nhất, 64 đoạn của E2E trúng bằng chứng ở mọi câu; ở nhóm thưa nhất chỉ còn khoảng 6% số câu.
+
+---
+
+## Slide 63 · THÍ NGHIỆM · DVD YẾU Ở ĐÂU · “Bằng chứng càng thưa, DVD có xu hướng càng lợi thế”
+
+DVD hơn E2E ở cả năm nhóm. Khoảng cách đi từ +12 điểm ở nhóm dày nhất lên +20 ở nhóm thưa nhất. Giả thuyết đạt tiêu chí đã chốt trước, nhưng cận dưới chỉ vừa trên 0, nên nói là "có xu hướng", không nói "đã chứng minh".
+
+---
+
+## Slide 64 · THÍ NGHIỆM · DVD YẾU Ở ĐÂU · “Bài thử mới: đếm lỗi trên cả video”
 
 Câu hỏi: trong cả video có bao nhiêu chu kỳ bất thường? Lỗi rải khắp video nên không thể chỉ tìm vài đoạn.
 
 ---
 
-## Slide 62 · THÍ NGHIỆM · DVD YẾU Ở ĐÂU · “Có bước đo, pipeline cố định thắng DVD”
+## Slide 65 · THÍ NGHIỆM · DVD YẾU Ở ĐÂU · “Có bước đo, pipeline cố định thắng DVD”
 
 Trên slide, “Fixed” là Fixed v1 và “Fixed + đo” là Fixed v2 trong báo cáo. Fixed + đo thắng DVD ở cả ba chỉ số. Nhưng Fixed thường thì không hơn, nên điểm mấu chốt là bước đo chứ không phải việc cố định quy trình. Latency: v2 47 s, DVD 110 s mỗi video.
 
 ---
 
-## Slide 63 · THÍ NGHIỆM · DVD YẾU Ở ĐÂU · “DVD đã nhìn vào lỗi mà không nhận ra”
+## Slide 66 · THÍ NGHIỆM · DVD YẾU Ở ĐÂU · “DVD đã nhìn vào lỗi mà không nhận ra”
 
 DVD mở đúng 71 trên 87 chu kỳ lỗi nhưng chỉ báo đúng 9. Vấn đề không nằm ở khâu tìm, mà ở khâu nhìn: VLM thường nói tốc độ đều.
 
 ---
 
-## Slide 64 · THÍ NGHIỆM · DVD YẾU Ở ĐÂU · “DVD có số đo vẫn kém, nhưng bài thử còn hẹp”
+## Slide 67 · THÍ NGHIỆM · DVD YẾU Ở ĐÂU · “DVD có số đo vẫn kém, nhưng bài thử còn hẹp”
 
 Không kết luận Fixed luôn hơn DVD: trên LVBench DVD vẫn hơn. Hai điểm yếu của thí nghiệm IPAD cần nói thẳng: ít clip lỗi và bỏ sót hẳn một kiểu lỗi. Kiểu lỗi bị bỏ sót là clip 08. Ô thứ ba: đã chạy DVD có cùng số đo (DVD+) trên 12 video test, 4 video đầu của mỗi độ dài.
 
@@ -128,45 +152,45 @@ Kết quả trên cùng 12 video: Fixed + đo đếm đúng 5/12, MAE 1,42, tìm
 
 ---
 
-## Slide 65 · HƯỚNG NGHIÊN CỨU · THÍ NGHIỆM · “CSDL caption của DVD có thật sự hiệu quả?”
+## Slide 68 · HƯỚNG NGHIÊN CỨU · THÍ NGHIỆM · “CSDL caption của DVD có thật sự hiệu quả?”
 
 Câu hỏi nhóm đặt ra: CSDL caption mà DVD xây sẵn có thật sự hiệu quả không, và nếu không thì hỏng ở đâu. Cách DVD dùng CSDL: video cắt thành đoạn 5 giây, GPT-4.1 xem 10 khung hình của mỗi đoạn rồi viết một caption. Khi có câu hỏi, Clip Search so câu hỏi với mọi caption bằng embedding và lấy 16 caption gần nhất; LLM đọc chúng để trả lời. Nhóm giữ nguyên CSDL và LLM, chỉ đổi thứ LLM được đọc. Một: không có caption, để biết LLM đoán được bao nhiêu. Hai: top-16 của Clip Search, giống DVD. Ba: caption của chính đoạn chứa bằng chứng; LVBench có trường time_reference ghi khoảng thời gian này, nên có thể giả lập một Clip Search hoàn hảo. So hai với ba cho biết mất bao nhiêu do tìm kiếm; khoảng cách từ ba tới 100% cho biết bao nhiêu câu mà kể cả đọc đúng chỗ vẫn sai. Lưu ý: nhóm không có API OpenAI nên dùng embedding nomic thay text-embedding-3-large và LLM Qwen3.5-35B của công ty thay o3; đây là LLM đọc caption, không phải agent DVD đầy đủ.
 
 ---
 
-## Slide 66 · HƯỚNG NGHIÊN CỨU · BẰNG CHỨNG 1 · “DVD mất điểm ở đâu: tìm sai chỗ hay caption thiếu?”
+## Slide 69 · HƯỚNG NGHIÊN CỨU · BẰNG CHỨNG 1 · “DVD mất điểm ở đâu: tìm sai chỗ hay caption thiếu?”
 
 Thí nghiệm: cùng một câu hỏi, cho LLM trả lời theo 3 cách. Không cho caption nào: 34%, gần mức đoán mò 25% cộng với kiến thức sẵn có. Cho đọc 16 caption mà Clip Search tìm ra, giống DVD: 57%. Cho đọc caption của chính đoạn bằng chứng theo time_reference của LVBench, tức là giả sử tìm kiếm hoàn hảo: 77%. Khoảng 57 lên 77 (+20 điểm) là phần mất do khâu tìm kiếm: thông tin đúng đã nằm trong CSDL nhưng không được lấy lên. Trên 185 câu, Clip Search chỉ đưa đoạn bằng chứng vào top-16 ở 57% số câu. Khoảng 77 lên 100 là phần đọc đúng chỗ mà vẫn sai. Nhóm thử cho VLM Qwen2.5-VL-7B xem 16 khung hình của đúng đoạn đó: trong 26 câu kiểm tra được, chỉ 7 câu được cứu, ngang mức đoán mò. Vậy phần này không đơn giản là caption thiếu chi tiết. Lưu ý: đây là LLM đọc caption, không phải agent DVD đầy đủ; LLM là Qwen3.5-35B chứ không phải o3, embedding là nomic chứ không phải text-embedding-3-large.
 
-Không mâu thuẫn với slide 71 và 82: ở đây LLM chỉ tìm một lượt rồi trả lời. Agent DVD đầy đủ được tìm lại nhiều lần, nên lỗi lớn nhất của nó là thấy bằng chứng mà vẫn sai.
+Không mâu thuẫn với slide 74 và 85: ở đây LLM chỉ tìm một lượt rồi trả lời. Agent DVD đầy đủ được tìm lại nhiều lần, nên lỗi lớn nhất của nó là thấy bằng chứng mà vẫn sai.
 
 ---
 
-## Slide 67 · HƯỚNG NGHIÊN CỨU · MỘT VÍ DỤ THẬT · “Caption có đáp án, nhưng Clip Search không tìm ra”
+## Slide 70 · HƯỚNG NGHIÊN CỨU · MỘT VÍ DỤ THẬT · “Caption có đáp án, nhưng Clip Search không tìm ra”
 
 Một ví dụ thật trong 24 câu có cùng kiểu: Clip Search không đưa đoạn bằng chứng lên top-16, đọc top-16 thì sai, nhưng đọc caption của chính đoạn bằng chứng thì đúng. Câu hỏi: nhân vật chính lau mặt bằng gì khi bị đánh ngã trong trận đấu một mình; đáp án A, bằng tuyết trên mặt đất. Hai khung hình gốc ở 50:04 và 50:08: bàn tay vốc tuyết rồi áp lên mặt. Caption GPT-4.1 của đoạn 50:05 trong CSDL tả gần như nguyên văn đáp án: bàn tay ấn vào tuyết, vốc một nắm, đưa lên mặt áp vào má và trán. Thông tin đúng đã có sẵn. Nhưng Clip Search xếp đoạn này hạng 120 trên 723; đoạn đứng đầu là một cảnh đánh nhau khác ở 57:55. Đọc 16 caption đó, LLM chọn B, lau bằng tay áo. Đưa đúng caption của đoạn 50:05, LLM chọn A. Vì sao trượt: câu hỏi dùng từ của mạch truyện (nhân vật chính, bị đánh ngã, trận đấu một mình), caption tả hình ảnh (bàn tay, tuyết, má). Caption còn gọi nhân vật là “a young man”, “his”, trong khi câu hỏi nói “she”. Đúng thông tin nhưng khác cách diễn đạt, nên embedding không khớp.
 
 ---
 
-## Slide 68 · HƯỚNG NGHIÊN CỨU · VẤN ĐỀ THỨ HAI · “Vấn đề 2: tìm đúng chỗ, DVD vẫn trả lời sai”
+## Slide 71 · HƯỚNG NGHIÊN CỨU · VẤN ĐỀ THỨ HAI · “Vấn đề 2: tìm đúng chỗ, DVD vẫn trả lời sai”
 
 Vấn đề thứ nhất: caption đúng có trong CSDL nhưng Clip Search không tìm ra. Vấn đề thứ hai: kể cả khi đã tìm đúng chỗ, DVD vẫn có thể trả lời sai, vì caption chung chung không ghi đúng chi tiết dùng để phân biệt các đáp án, và agent cũng không biết nên hỏi chi tiết nào. Đây là lỗi thật của DVD, chính paper đưa ra ở Hình 7, Phụ lục B.2, gọi là Frame Inspect Trap. Câu hỏi: vì sao người đàn ông cao lớn cắt xích ở 21:49? Đáp án đúng theo LVBench là B, để thổi tắt nến. Agent o3 làm 4 bước, đều quanh đúng thời điểm. Global Browse đoán là để mở cửa ngục. Frame Inspect lần 1 thấy đèn chùm nến rơi xuống và hành lang chìm vào bóng tối, tức là đã thấy đúng bằng chứng. Lần 2 thấy đèn rơi xuống sàn. Lần 3 hỏi có cắt xích để mở cổng không, câu trả lời là không. Cuối cùng agent chọn C, gài bẫy. Paper đánh dấu sai và giải thích agent không phân biệt được thông tin nào đáng tin. Nhóm tra thêm CSDL: caption đoạn 21:45 tả người kéo xích, kích hoạt một cơ cấu trên trần, báo trước nguy hiểm sắp đến, nên đọc caption dễ nghiêng về bẫy. Không caption nào nói nến tắt. Điểm mấu chốt: agent đã ở đúng chỗ, thậm chí đã thấy đèn rơi và tối đi, nhưng không có ai đặt câu hỏi phân biệt trực tiếp B với C: nến có tắt không. Trong thí nghiệm của nhóm, 42/185 câu (23%) đọc caption của đúng đoạn vẫn sai, cùng kiểu vấn đề này.
 
 ---
 
-## Slide 69 · HƯỚNG NGHIÊN CỨU · ĐỀ XUẤT · BƯỚC 1 · “Đề xuất”
+## Slide 72 · HƯỚNG NGHIÊN CỨU · ĐỀ XUẤT · BƯỚC 1 · “Đề xuất”
 
 Phương pháp đề xuất có hai bước, theo ý tưởng của PACE. Bước 1 sửa chính CSDL, nhắm vào vấn đề 1: caption đúng có sẵn nhưng tìm không ra. CSDL của DVD viết một lần cho cả video, mỗi đoạn một caption chung, không biết sau này sẽ bị hỏi gì. Bước 1 làm ngược lại: khi có câu hỏi, LLM đọc câu hỏi và rút ra 1 đến 3 yếu tố cần để ý, mỗi yếu tố vài từ, ví dụ thực thể, hành động, thuộc tính, thời điểm, đếm, chữ trên màn hình. Ở bước này cố ý chưa đưa 4 đáp án, để ghi chép không bị viết thiên về đáp án nào. Sau đó VLM xem lại từng đoạn 10 giây và ghi chép đúng theo các yếu tố đó. Có thể hình dung CSDL mới như một bảng: mỗi đoạn là một hàng, mỗi yếu tố là một cột; ô ghi có hay không, bằng chứng là gì, xảy ra trong khoảng thời gian nào. Với ví dụ lau mặt bằng tuyết: hai yếu tố là nhân vật chính bị đánh ngã và thứ dùng để lau mặt. Ô của đoạn 50:00–50:10 ở cột thứ hai ghi thẳng vốc tuyết dưới đất áp lên mặt. Tìm theo yếu tố này là trúng ngay, thay vì đứng hạng 120 như khi so câu hỏi với caption chung. Nội dung trong bảng là nhóm minh họa. Cái giá phải trả: CSDL phải dựng lại cho từng câu hỏi, tốn hơn nhiều so với caption một lần của DVD.
 
 ---
 
-## Slide 70 · HƯỚNG NGHIÊN CỨU · ĐỀ XUẤT · BƯỚC 2 · “Bước 2: biến đáp án thành câu hỏi kiểm chứng”
+## Slide 73 · HƯỚNG NGHIÊN CỨU · ĐỀ XUẤT · BƯỚC 2 · “Bước 2: biến đáp án thành câu hỏi kiểm chứng”
 
 Bước 2 nhắm vào vấn đề 2: đã tìm đúng chỗ nhưng vẫn chọn sai vì không biết chi tiết nào quyết định đáp án. Lúc này agent mới được xem 4 đáp án: viết CSDL không nhìn đáp án, đọc thì có nhìn đáp án. Agent tách câu hỏi và 4 đáp án thành vài tiêu chí, mỗi tiêu chí phân biệt được ít nhất hai đáp án. Với từng tiêu chí, agent tìm trong CSDL đã dựng ở bước 1; nếu chữ chưa đủ thì mới xem ảnh gốc, nhưng giờ hỏi đúng câu cần hỏi. Agent chỉ chốt khi mọi tiêu chí đã có lời giải. Áp vào câu DVD làm sai ở slide trước. Tiêu chí cửa ngục có mở: chính DVD đã xem ảnh và được trả lời là không, loại A. Tiêu chí ánh nến có tắt: DVD cũng đã thấy đèn chùm nến rơi và hành lang tối, đủ để giữ B. Với C và D, agent cũng kiểm bằng câu hỏi riêng như vậy; nhóm không có kết quả thật cho hai tiêu chí này nên không điền kết luận. Điểm khác với DVD: DVD có đủ bằng chứng nhưng không gắn chúng với từng đáp án, nên bị caption nói về cơ cấu và nguy hiểm kéo về phía bẫy. Khi mỗi đáp án được biến thành một câu hỏi kiểm chứng, bằng chứng đèn rơi và tối đi trả lời thẳng cho B. Tóm lại: bước 1 sửa khâu tìm, bước 2 sửa khâu đọc. Nhóm chưa chạy phương pháp này; đây là đề xuất.
 
 ---
 
-## Slide 71 · DVD CẢI TIẾN · VÌ SAO SAI · “DVD sai theo ba kiểu, bản cải tiến nhắm vào hai”
+## Slide 74 · DVD CẢI TIẾN · VÌ SAO SAI · “DVD sai theo ba kiểu, bản cải tiến nhắm vào hai”
 
 Ô nền xanh là bằng chứng cho từng kiểu sai. Hết bước: chạy đủ 15 bước, đọc nhiều clip nhất (78,5). Tìm sai chỗ: không clip nào nằm trong đoạn có đáp án. Thấy mà vẫn sai: đã đọc đúng đoạn, và khi đưa sẵn caption của đúng đoạn cho LLM thì vẫn sai 34/51 câu.
 
@@ -178,7 +202,7 @@ Mỗi kiểu lỗi dẫn tới một cách sửa. Kiểu thứ ba cần nhìn h�
 
 ---
 
-## Slide 72 · DVD CẢI TIẾN · TỔNG QUAN · “Không chỉ thêm tầng, mà đổi cả cách tìm”
+## Slide 75 · DVD CẢI TIẾN · TỔNG QUAN · “Không chỉ thêm tầng, mà đổi cả cách tìm”
 
 Câu trả lời ngắn nếu bị hỏi "cải tiến chỉ là thêm layer phải không?": Thêm tầng là phần nền. Nếu chỉ thêm tầng vào CSDL mà agent vẫn tìm như cũ thì các tầng đó không được dùng tới. Cải tiến gồm một phần dữ liệu và ba phần cách làm.
 
@@ -192,19 +216,19 @@ Nói thẳng: đây là thay đổi về cách tổ chức và truy xuất, khô
 
 ---
 
-## Slide 73 · DVD CẢI TIẾN · THIẾT KẾ · “Giữ khung DVD, thay ba chỗ”
+## Slide 76 · DVD CẢI TIẾN · THIẾT KẾ · “Giữ khung DVD, thay ba chỗ”
 
 Giữ nguyên CSDL caption, vòng lặp agent và LLM. Chỉ thay ba chỗ này.
 
 ---
 
-## Slide 74 · DVD CẢI TIẾN · MỤC LỤC · “Thêm hai tầng làm mục lục cho video”
+## Slide 77 · DVD CẢI TIẾN · MỤC LỤC · “Thêm hai tầng làm mục lục cho video”
 
 Đi từ trên xuống là phóng to dần: 10 phút, 2 phút, 5 giây. Hai tầng mới do LLM tóm tắt từ caption, dựng một lần mỗi video, không cần VLM. CSDL gốc còn có tầng Global và Frame.
 
 ---
 
-## Slide 75 · DVD CẢI TIẾN · DỰNG MỤC LỤC · “LLM viết mục lục từ caption có sẵn”
+## Slide 78 · DVD CẢI TIẾN · DỰNG MỤC LỤC · “LLM viết mục lục từ caption có sẵn”
 
 Hai lượt tóm tắt, từ dưới lên. Lượt 1: gom caption trong mỗi cửa sổ 120 giây (tối đa 24 clip), LLM viết một Event dài tối đa 120 từ: ai, làm gì, ở đâu, chữ trên màn hình, kèm mốc giờ. Lượt 2: gom 5 Event liên tiếp, LLM viết một Stage tối đa 100 từ. Chỉ đọc chữ, không xem lại frame, không cần VLM.
 
@@ -222,7 +246,7 @@ Hạn chế: cửa sổ 120 giây cố định, sự kiện nằm vắt qua mố
 
 ---
 
-## Slide 76 · DVD CẢI TIẾN · CÁCH TÌM · “Khoanh vùng trước, tìm clip sau”
+## Slide 79 · DVD CẢI TIẾN · CÁCH TÌM · “Khoanh vùng trước, tìm clip sau”
 
 Bảng cho thấy khoanh vùng làm được gì: mỗi câu chỉ đọc khoảng 31 clip thay vì 51, và tỉ lệ clip nằm đúng đoạn có đáp án tăng từ 15,3% lên 21,4%. Tỉ lệ câu tìm thấy đoạn có đáp án thì gần như không đổi (66,0% và 66,3%), nên lợi ích là đọc ít nhiễu hơn, không phải tìm được nhiều hơn.
 
@@ -232,7 +256,7 @@ DVD gốc rải clip khắp video. Bản cải tiến đọc mục lục, chọn
 
 ---
 
-## Slide 77 · DVD CẢI TIẾN · HAI CÔNG CỤ MỚI · “LLM chọn vùng, embedding chọn clip”
+## Slide 80 · DVD CẢI TIẾN · HAI CÔNG CỤ MỚI · “LLM chọn vùng, embedding chọn clip”
 
 Công cụ 1, event_locate: một lần gọi LLM phụ đọc toàn bộ mục lục Stage và Event, trả về 3 Event có khả năng chứa bằng chứng nhất, kèm mốc giờ và tóm tắt. LLM hợp với việc này vì phải hiểu thứ tự và ngữ cảnh ("sau bài kiểm tra").
 
@@ -248,7 +272,7 @@ Clip nằm đúng đoạn có đáp án: tìm trong sự kiện 21,9%, tìm toà
 
 ---
 
-## Slide 78 · DVD CẢI TIẾN · VÍ DỤ THẬT · “Cùng một câu hỏi: 15 bước sai, 3 bước đúng”
+## Slide 81 · DVD CẢI TIẾN · VÍ DỤ THẬT · “Cùng một câu hỏi: 15 bước sai, 3 bước đúng”
 
 Câu hỏi gốc: "Where does the girl take the vampire after the exam?" (A) A playground (B) Her home (C) The principal room (D) A park. Đáp án D, đoạn 46:00–47:20.
 
@@ -264,7 +288,7 @@ Phải nói rõ: đây là ví dụ được chọn. Trên 310 câu, bản cải
 
 ---
 
-## Slide 79 · DVD CẢI TIẾN · KẾT QUẢ · “Ít bước hơn, rẻ hơn, accuracy nhỉnh hơn”
+## Slide 82 · DVD CẢI TIẾN · KẾT QUẢ · “Ít bước hơn, rẻ hơn, accuracy nhỉnh hơn”
 
 Số bước giảm 35%, token lúc hỏi giảm 58%. Mức này chưa gồm chi phí dựng mục lục: khoảng 41K/câu trên mẫu này (95 video). Tính cả thì khoảng 88K so với 110K, tức giảm khoảng 20%. Hỏi càng nhiều câu trên một video thì phần này càng nhỏ. Accuracy cao hơn 4,5 điểm nhưng chưa có ý nghĩa thống kê (p = 0,081), nên chỉ nói "nhỉnh hơn", không nói "tốt hơn hẳn". Mẫu nhỏ, chạy một lần.
 
@@ -272,7 +296,7 @@ Số bước giảm 35%, token lúc hỏi giảm 58%. Mức này chưa gồm chi
 
 ---
 
-## Slide 80 · DVD CẢI TIẾN · TỪNG PHẦN GIÚP GÌ · “Token giảm chủ yếu nhờ dừng sớm”
+## Slide 83 · DVD CẢI TIẾN · TỪNG PHẦN GIÚP GÌ · “Token giảm chủ yếu nhờ dừng sớm”
 
 Năm bản chạy trên cùng 60 câu. "Mục lục, 8 bước" chính là DVD cải tiến. "Nhắc" là câu trong prompt: có ngân sách N bước, đừng tìm lặp, trả lời ngay khi đủ bằng chứng. Hai bản mục lục vốn đã có câu này, DVD gốc thì không, nên phải thêm bản "DVD 8 bước + nhắc" để so công bằng.
 
@@ -286,7 +310,7 @@ Accuracy: 38, 40, 38, 42 và 44 trên 60 câu. Mục lục 8 bước so với DV
 
 Bản "DVD 8 bước + nhắc" cũng bỏ 3 dòng prompt nói về Frame Inspect đã tắt. Kiểm riêng ở 15 bước, bỏ 3 dòng này gần như không đổi gì: 39/60, 108,8K token.
 
-Số khác slide 79 vì slide đó tính trên đủ 310 câu (65,2% và 69,7%).
+Số khác slide 82 vì slide đó tính trên đủ 310 câu (65,2% và 69,7%).
 
 "Mục lục" ở đây là cả gói: tổng quan trong prompt, hai công cụ mới, bỏ Global Browse.
 
@@ -298,13 +322,13 @@ Mỗi bản chạy một lần. Nguồn: experiments/smoke_ablation/report.md, m
 
 ---
 
-## Slide 81 · DVD CẢI TIẾN · CƠ CHẾ · “Tìm thấy như nhau, nhưng đọc ít clip hơn”
+## Slide 84 · DVD CẢI TIẾN · CƠ CHẾ · “Tìm thấy như nhau, nhưng đọc ít clip hơn”
 
 Hai bản tìm thấy bằng chứng ngang nhau. Bản cải tiến đọc ít clip hơn 40%. Khi cả hai cùng thấy bằng chứng, nó đúng 70,4% so với 65,1%, nhưng chênh lệch này chưa có ý nghĩa thống kê (p = 0,163). Đây mới là tương quan. Số đã chấm lại ngày 24/12/2026.
 
 ---
 
-## Slide 82 · DVD CẢI TIẾN · CÒN LẠI · ““Thấy mà vẫn sai” vẫn là lỗi lớn nhất”
+## Slide 85 · DVD CẢI TIẾN · CÒN LẠI · ““Thấy mà vẫn sai” vẫn là lỗi lớn nhất”
 
 Hết bước từ 30 còn 24, tìm sai chỗ từ 26 còn 25, thấy mà vẫn sai từ 51 còn 45. Mức giảm ở mỗi kiểu đều nhỏ. Lỗi lớn nhất vẫn là thấy mà vẫn sai, nên bước tiếp theo là thử cho agent nhìn hình. Số đã chấm lại ngày 24/12/2026 (số cũ 40/24/48 và 25/26/45).
 
