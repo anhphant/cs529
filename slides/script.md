@@ -1,4 +1,4 @@
-# Kịch bản thuyết trình: phần thí nghiệm (slide v97)
+# Kịch bản thuyết trình: phần thí nghiệm (slide v98)
 
 Mỗi khối là lời dẫn cho một slide, lấy từ speaker notes. Phần **Ghi chú** in nghiêng là để chuẩn bị trả lời câu hỏi, không đọc thành tiếng. Số liệu chi tiết đầy đủ nằm trong speaker notes của file .pptx (mục “— CHI TIẾT —”).
 
@@ -30,11 +30,13 @@ Cả paper và nhóm đều thấy cùng một thứ tự: xem trực tiếp th�
 
 ---
 
-## Slide 50 · THÍ NGHIỆM · SO VỚI PAPER · “Khác paper: bỏ Clip Search, điểm chưa giảm rõ”
+## Slide 50 · THÍ NGHIỆM · SO VỚI PAPER · “Bỏ Clip Search: giảm rõ khi Global Browse không tìm thay”
 
-Đã chạy lại trên 310 câu, thay cho 60 câu lúc đầu. Paper thấy bỏ Clip Search mất nhiều điểm nhất, 12,3 điểm. Nhóm chỉ thấy giảm 1,6 điểm, nằm trong mức dao động. Cái mất rõ là chi phí: token tăng 56%, vì agent gọi Global Browse 5 lần mỗi câu để tìm thay.
+Paper thấy bỏ Clip Search mất nhiều điểm nhất, 12,3 điểm. Lần đầu nhóm chỉ thấy giảm 1,6 điểm, nên đã kiểm tra lại vì sao.
 
-Không nói "Clip Search vô dụng", cũng không nói "paper sai": Global Browse của nhóm cũng lọc caption theo truy vấn nên thay được một phần Clip Search (cách giải thích này chưa kiểm chứng), và hai bên khác mô hình, transcript, Frame Inspect.
+Lý do: paper mô tả Global Browse lấy đều khung hình trên cả video. Còn trong code tác giả công bố, Global Browse tìm caption theo truy vấn, giống Clip Search. Vì vậy bỏ Clip Search xong, agent vẫn tìm được bằng Global Browse.
+
+Nhóm sửa Global Browse thành lấy đều như paper rồi chạy lại 310 câu: bỏ Clip Search giảm 7,4 điểm, có ý nghĩa thống kê và cùng chiều với paper.
 
 ---
 
